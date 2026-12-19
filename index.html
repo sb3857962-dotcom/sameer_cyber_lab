@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sameer Cyber Lab</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -14,14 +18,19 @@ body {
 }
 header {
   background: #10243a;
-  padding: 22px;
+  padding: 25px 10px;
+  border-bottom: 2px solid #0ea5e9;
+}
+.logo {
+  font-size: 55px;
+}
+header h1 {
   color: #38bdf8;
-  font-size: 25px;
-  font-weight: bold;
+  letter-spacing: 3px;
 }
 nav {
-  padding: 18px;
   background: #0b1b2d;
+  padding: 20px;
 }
 nav a {
   color: white;
@@ -29,11 +38,11 @@ nav a {
   margin: 12px;
 }
 .hero {
-  padding: 75px 15px;
+  padding: 65px 15px;
 }
-h1 {
+.hero h2 {
   color: #38bdf8;
-  font-size: 38px;
+  font-size: 32px;
 }
 p {
   color: #cbd5e1;
@@ -43,25 +52,34 @@ p {
   background: #14263a;
   max-width: 650px;
   margin: 25px auto;
-  padding: 25px;
-  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid #164e63;
+  border-radius: 15px;
 }
-button {
-  background: #0284c7;
-  color: white;
-  border: 0;
-  padding: 13px 25px;
-  border-radius: 8px;
+.card h2 {
+  color: #38bdf8;
+}
+.founder {
+  color: #7dd3fc;
+  font-size: 20px;
+  font-weight: bold;
 }
 footer {
+  background: #10243a;
   padding: 25px;
+  margin-top: 40px;
   color: #94a3b8;
 }
 </style>
 </head>
+
 <body>
 
-<header>SAMEER CYBER LAB</header>
+<header>
+<div class="logo">🛡️</div>
+<h1>SAMEER CYBER LAB</h1>
+<p>Learn • Explore • Stay Secure</p>
+</header>
 
 <nav>
 <a href="#home">Home</a>
@@ -70,25 +88,36 @@ footer {
 </nav>
 
 <section class="hero" id="home">
-<h1>Welcome to Sameer Cyber Lab</h1>
+<h2>Welcome to Sameer Cyber Lab</h2>
 <p>Learn Cyber Security from Zero.</p>
 <p>Explore technology, web security and online safety.</p>
 </section>
 
 <div class="card" id="about">
 <h2>About My Lab</h2>
-<p>This is my personal Cyber Security learning website.</p>
+<p>Welcome to my personal Cyber Security learning platform.</p>
+<p>Our goal is to learn technology and understand online safety.</p>
+</div>
+
+<div class="card">
+<h2>Founder</h2>
+<div class="founder">Sameer</div>
+<p>Founder of Sameer Cyber Lab</p>
 </div>
 
 <div class="card" id="lessons">
 <h2>Cyber Security Lessons</h2>
-<p>1. Introduction to Cyber Security</p>
-<p>2. Linux Basics</p>
-<p>3. Web Security Fundamentals</p>
-<p>4. Online Safety</p>
+<p>01. Introduction to Cyber Security</p>
+<p>02. Linux Basics</p>
+<p>03. HTML and Web Security</p>
+<p>04. Online Safety</p>
+<p>05. Ethical Hacking Fundamentals</p>
 </div>
 
-<footer>© 2026 Sameer Cyber Lab | Learn Safely</footer>
+<footer>
+© 2026 Sameer Cyber Lab
+<p>Learn Cyber Security Responsibly.</p>
+</footer>
 
 </body>
 </html>
