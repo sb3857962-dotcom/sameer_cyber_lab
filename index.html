@@ -148,7 +148,12 @@ body {
 </nav>
 
 <section class="hero" id="home">
+ 
 <h2>Welcome to Sameer Cyber Lab</h2>
+<div class="terminal-box">
+    <span class="terminal-prompt">SAMEER@CYBER-LAB:~$</span>
+    <span id="typing-text"></span><span class="cursor">_</span>
+</div> 
  <a href="#lesson1" class="cyber-btn">ENTER CYBER LAB</a>
 <p>Learn Cyber Security from Zero.</p>
 <p>Explore technology, web security and online safety.</p>
@@ -220,6 +225,31 @@ body > *:not(#matrix) {
     font-weight: bold;
     margin: 10px;
     text-shadow: 0 0 12px #00ff66;
+}
+.terminal-box {
+    background: #050505;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 12px;
+    margin: 15px auto;
+    max-width: 500px;
+    font-family: monospace;
+    box-shadow: 0 0 12px rgba(0,255,102,0.25);
+    border-radius: 6px;
+    text-align: left;
+}
+
+.terminal-prompt {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+.cursor {
+    animation: blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to { visibility: hidden; }
 } 
 </style>
 
@@ -269,6 +299,21 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+</script>
+<script>
+const message = " Welcome to Sameer Cyber Lab... System Online!";
+const typingElement = document.getElementById("typing-text");
+let letter = 0;
+
+function typeMessage() {
+    if (letter < message.length) {
+        typingElement.textContent += message.charAt(letter);
+        letter++;
+        setTimeout(typeMessage, 80);
+    }
+}
+
+typeMessage();
 </script> 
 </body>
 </html>
