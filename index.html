@@ -130,7 +130,11 @@ body {
 </head>
 
 <body>
-
+<div id="system-panel">
+    <div>● SYSTEM STATUS: <span>ONLINE</span></div>
+    <div id="live-clock">00:00:00</div>
+    <small>CYBER LAB ACTIVE</small>
+</div>
 <header>
 <div class="logo">🛡️</div>
 <h1>SAMEER CYBER LAB</h1>
@@ -193,6 +197,30 @@ body > *:not(#matrix) {
     position: relative;
     z-index: 1;
 }
+#system-panel {
+    background: #050505;
+    border: 1px solid #00ff66;
+    box-shadow: 0 0 15px rgba(0,255,102,0.5);
+    color: #00ff66;
+    padding: 15px;
+    margin: 20px auto;
+    text-align: center;
+    max-width: 320px;
+    font-family: monospace;
+    border-radius: 8px;
+}
+
+#system-panel span {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#live-clock {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px;
+    text-shadow: 0 0 12px #00ff66;
+} 
 </style>
 
 <script>
@@ -232,6 +260,16 @@ function drawMatrix() {
 
 setInterval(drawMatrix, 60);
 </script>
+<script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById("live-clock").textContent =
+        now.toLocaleTimeString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script> 
 </body>
 </html>
 <div class="card" id="lessons">
