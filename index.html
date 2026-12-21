@@ -227,6 +227,21 @@ body {
         <p>● PROTECTED</p>
     </div>
 </div>
+<div class="threat-monitor">
+    <h2>⚠️ CYBER THREAT MONITOR</h2>
+
+    <div class="threat-status">
+        <span>●</span> SYSTEM: SAFE
+    </div>
+
+    <div class="threat-alert">
+        <p>🟢 No active threats detected</p>
+        <p>🟢 Firewall status: PROTECTED</p>
+        <p>🟢 Security level: HIGH</p>
+    </div>
+
+    <small>DEMO SECURITY MONITOR</small>
+</div> 
  <a href="#lesson1" class="cyber-btn">ENTER CYBER LAB</a>
 <p>Learn Cyber Security from Zero.</p>
 <p>Explore technology, web security and online safety.</p>
@@ -436,6 +451,47 @@ body > *:not(#matrix) {
 .dash-card p {
     color: #00ff66;
     font-weight: bold;
+}
+.threat-monitor {
+    background: #030803;
+    border: 1px solid #00ff66;
+    box-shadow: 0 0 18px #00ff6644;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 550px;
+    border-radius: 10px;
+    color: #00ff66;
+    font-family: monospace;
+    text-align: center;
+}
+
+.threat-monitor h2 {
+    text-shadow: 0 0 12px #00ff66;
+}
+
+.threat-status {
+    border: 1px solid #00ff66;
+    padding: 12px;
+    margin: 15px 0;
+    font-weight: bold;
+    animation: safeGlow 2s infinite alternate;
+}
+
+.threat-alert {
+    background: #050505;
+    padding: 12px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.threat-monitor small {
+    display: block;
+    margin-top: 15px;
+}
+
+@keyframes safeGlow {
+    from { box-shadow: 0 0 4px #00ff66; }
+    to { box-shadow: 0 0 18px #00ff66; }
 } 
 </style>
 
