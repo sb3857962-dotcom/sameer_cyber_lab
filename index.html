@@ -193,6 +193,12 @@ body {
  <div class="scan-box">
     <div class="scan-line"></div>
 </div>
+ <div class="command-terminal">
+    <h3>🟢 COMMAND TERMINAL</h3>
+    <div id="terminal-output">Welcome to Sameer Cyber Lab!<br>Type help to begin.</div>
+    <input type="text" id="command-input" placeholder="Enter command...">
+    <button onclick="runCommand()">EXECUTE</button>
+</div>
  <a href="#lesson1" class="cyber-btn">ENTER CYBER LAB</a>
 <p>Learn Cyber Security from Zero.</p>
 <p>Explore technology, web security and online safety.</p>
@@ -289,6 +295,48 @@ body > *:not(#matrix) {
 
 @keyframes blink {
     to { visibility: hidden; }
+}
+.command-terminal {
+    background: #020702;
+    border: 1px solid #00ff66;
+    box-shadow: 0 0 18px #00ff6644;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 500px;
+    border-radius: 8px;
+    font-family: monospace;
+    color: #00ff66;
+}
+
+.command-terminal h3 {
+    text-shadow: 0 0 10px #00ff66;
+}
+
+#terminal-output {
+    background: #000;
+    min-height: 70px;
+    padding: 12px;
+    margin: 12px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#command-input {
+    background: #000;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 10px;
+    width: 65%;
+    font-family: monospace;
+}
+
+.command-terminal button {
+    background: #00ff66;
+    color: #000;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
 } 
 </style>
 
@@ -353,6 +401,36 @@ function typeMessage() {
 }
 
 typeMessage();
+</script>
+<script>
+function runCommand() {
+    const input = document.getElementById("command-input");
+    const output = document.getElementById("terminal-output");
+    const command = input.value.trim().toLowerCase();
+
+    let response = "";
+
+    if (command === "help") {
+        response = "Available commands: help, about, status, clear";
+    } 
+    else if (command === "about") {
+        response = "Sameer Cyber Lab - Learn Cyber Security Responsibly.";
+    } 
+    else if (command === "status") {
+        response = "SYSTEM STATUS: ONLINE";
+    } 
+    else if (command === "clear") {
+        output.innerHTML = "";
+        input.value = "";
+        return;
+    } 
+    else {
+        response = "Command not found. Type help.";
+    }
+
+    output.innerHTML += "<br>> " + command + "<br>" + response;
+    input.value = "";
+}
 </script> 
 </body>
 </html>
