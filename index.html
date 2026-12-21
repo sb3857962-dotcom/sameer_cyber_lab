@@ -166,7 +166,16 @@ body {
 </head>
 
 <body>
-<div id="system-panel">
+<div id="cyber-loader">
+    <div class="loader-content">
+        <h2>SAMEER CYBER LAB</h2>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+        <p>INITIALIZING SYSTEM...</p>
+    </div>
+</div>
+ <div id="system-panel">
     <div>● SYSTEM STATUS: <span>ONLINE</span></div>
     <div id="live-clock">00:00:00</div>
     <small>CYBER LAB ACTIVE</small>
@@ -492,6 +501,42 @@ body > *:not(#matrix) {
 @keyframes safeGlow {
     from { box-shadow: 0 0 4px #00ff66; }
     to { box-shadow: 0 0 18px #00ff66; }
+}
+#cyber-loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ff66;
+    font-family: monospace;
+    text-align: center;
+}
+
+.loader-content h2 {
+    text-shadow: 0 0 15px #00ff66;
+}
+
+.loader-bar {
+    width: 250px;
+    height: 8px;
+    border: 1px solid #00ff66;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0;
+    background: #00ff66;
+    box-shadow: 0 0 15px #00ff66;
+    animation: loadProgress 3s linear forwards;
+}
+
+@keyframes loadProgress {
+    to { width: 100%; }
 } 
 </style>
 
@@ -600,6 +645,19 @@ function demoLogin() {
         message.style.color = "#00ff66";
     }
 }
+</script>
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        const loader = document.getElementById("cyber-loader");
+        loader.style.opacity = "0";
+        loader.style.transition = "opacity 0.5s ease";
+
+        setTimeout(function() {
+            loader.style.display = "none";
+        }, 500);
+    }, 3000);
+});
 </script> 
 </body>
 </html>
