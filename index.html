@@ -125,6 +125,42 @@ body {
     background: #000000;
     color: #00ff66;
     box-shadow: 0 0 25px #00ff66;
+}
+.scan-box {
+    width: 90%;
+    max-width: 500px;
+    height: 100px;
+    margin: 25px auto;
+    background: #050505;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 15px #00ff6644;
+}
+
+.scan-box::before {
+    content: "SYSTEM SCANNING...";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #00ff66;
+    font-family: monospace;
+}
+
+.scan-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #00ff66;
+    box-shadow: 0 0 15px #00ff66;
+    animation: systemScan 2s linear infinite;
+}
+
+@keyframes systemScan {
+    0% { top: 0; }
+    100% { top: 100%; }
 } 
 </style>
 </head>
@@ -153,7 +189,10 @@ body {
 <div class="terminal-box">
     <span class="terminal-prompt">SAMEER@CYBER-LAB:~$</span>
     <span id="typing-text"></span><span class="cursor">_</span>
-</div> 
+</div>
+ <div class="scan-box">
+    <div class="scan-line"></div>
+</div>
  <a href="#lesson1" class="cyber-btn">ENTER CYBER LAB</a>
 <p>Learn Cyber Security from Zero.</p>
 <p>Explore technology, web security and online safety.</p>
